@@ -44,11 +44,11 @@ export const ServiceModal = ({
   const [status, setStatus] = useState(editingRecord?.status || 'Completed');
   const [partsReplaced, setPartsReplaced] = useState(editingRecord?.partsReplaced || '');
   const [notes, setNotes] = useState(editingRecord?.notes || '');
-  const [customerSignOff, setCustomerSignOff] = useState(editingRecord?.customerSignOff ?? true);
+  const [customerSignOff, setCustomerSignOff] = useState(editingRecord?.customerSignOff ?? false);
   const [checklist, setChecklist] = useState(() => {
     if (editingRecord?.checklistCompleted) return editingRecord.checklistCompleted;
     const info = getModelInfo(editingRecord?.modelType || ANALYZER_MODELS[0].name);
-    return (info?.checklist || []).map((label) => ({ label, done: true }));
+    return (info?.checklist || []).map((label) => ({ label, done: false }));
   });
 
   if (!isOpen) return null;
