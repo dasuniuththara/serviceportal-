@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom DU Works Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Leaflet Dark Popup Override */
+.du-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(11, 15, 29, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+}
+.du-leaflet-popup .leaflet-popup-tip {
+  background: rgba(11, 15, 29, 0.96);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body[data-allow-print="false"] #root {
+    display: none !important;
+  }
+  body[data-allow-print="false"]::after {
+    content: "PRINTING RESTRICTED — AUTHORIZED DEVELOPER ACCESS ONLY";
+    display: block;
+    padding: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ef4444;
+    text-align: center;
+  }
+}

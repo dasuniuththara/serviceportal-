@@ -1,0 +1,18 @@
+{
+  "name": "DU Works × Mediccon Service Portal",
+  "short_name": "DU Service",
+  "description": "Intelligent Field Service Engineering Portal & Sri Lanka Geo-Command for Mediccon LIS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f1d",
+  "theme_color": "#7e22ce",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
