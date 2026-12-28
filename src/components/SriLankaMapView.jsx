@@ -34,8 +34,8 @@ const MAP_THEMES = [
   {
     id: 'dark',
     name: 'DU Dark Command',
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; CARTO &copy; OpenStreetMap'
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors'
   }
 ];
 
@@ -323,7 +323,7 @@ export const SriLankaMapView = ({
           className="lg:col-span-3 relative rounded-2xl border border-purple-500/25 overflow-hidden bg-slate-950"
           style={{ height: '580px', width: '100%' }}
         >
-          <div ref={mapRef} style={{ height: '100%', width: '100%', zIndex: 10 }} />
+          <div ref={mapRef} className={themeId === 'dark' ? 'du-dark-tiles' : ''} style={{ height: '100%', width: '100%', zIndex: 10 }} />
 
           <div className="absolute bottom-3 left-3 z-20 px-3 py-2 rounded-xl bg-[#0b0f1d]/90 backdrop-blur-md border border-slate-700/80 flex flex-wrap gap-3 text-[11px]">
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Overdue</span>

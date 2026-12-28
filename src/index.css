@@ -56,3 +56,7 @@
     text-align: center;
   }
 }
+/* Free Dark Command Map Filter on OpenStreetMap tiles (no API key required) */
+.du-dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+}
