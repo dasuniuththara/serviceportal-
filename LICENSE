@@ -1,0 +1,17 @@
+DU Works x Mediccon Health-Care (Pvt) Ltd — Proprietary & Authorized Enterprise License
+Copyright (c) 2026 DU Works & Mediccon Health-Care (Pvt) Ltd. All Rights Reserved.
+
+1. AUTHORIZED USE
+   This software ("DU Works x Mediccon Service Portal") is licensed exclusively for
+   authorized field service engineers, technical executives, management, and auditors
+   of Mediccon Health-Care (Pvt) Ltd, Dialab Lanka (Pvt) Ltd, and Terrain UAC (Pvt) Ltd.
+
+2. DATA PRIVACY & SECURITY
+   - Full customer base access, bulk exports, and printing are restricted to
+     authorized Developer / Super Administrator credentials only.
+   - All transport-layer security uses Let's Encrypt ACME v2 / EFF Certbot TLS
+     certificates (on-premises) or platform-managed HTTPS (GitHub Pages / Vercel).
+
+3. RESTRICTIONS
+   Unauthorized redistribution, scraping, or external disclosure of customer
+   records, TINs, or service logs is strictly prohibited.
