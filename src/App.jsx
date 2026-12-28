@@ -10,6 +10,7 @@ import { SriLankaMapView } from './components/SriLankaMapView';
 import { SecurityAuditView } from './components/SecurityAuditView';
 import { ServiceModal } from './components/ServiceModal';
 import { AiBotDrawer } from './components/AiBotDrawer';
+import { Toast } from './components/Toast';
 
 import { loadEmbeddedCustomers, fetchLiveMedicconCustomers } from './lib/customerLoader';
 import { loadServiceRecords, saveServiceRecords, getServiceUrgency } from './lib/serviceStore';
@@ -24,6 +25,11 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3500);
+  };
 
   const [customers, setCustomers] = useState(() => loadEmbeddedCustomers());
   const [serviceRecords, setServiceRecords] = useState(() => loadServiceRecords(loadEmbeddedCustomers()));
@@ -86,6 +92,7 @@ export default function App() {
       return [record, ...prev];
     });
     logEvent(editingRecord ? 'SERVICE_UPDATED' : 'SERVICE_CREATED', record.serviceNumber, `${record.customerName} (${record.modelType})`);
+    showToast(editingRecord ? `Updated ${record.serviceNumber}` : `Saved ${record.serviceNumber} for ${record.customerName}`);
     setIsModalOpen(false);
     setEditingRecord(null);
     setPreselectedCustomer(null);
@@ -95,6 +102,7 @@ export default function App() {
     const target = serviceRecords.find((r) => r.id === id);
     setServiceRecords((prev) => prev.filter((r) => r.id !== id));
     logEvent('SERVICE_DELETED', target?.serviceNumber || id, target?.customerName || '');
+    showToast(`Deleted ${target?.serviceNumber || 'service log'}`, 'error');
   };
 
   const handleSyncLiveApi = async (endpoint, token) => {
@@ -258,7 +266,8 @@ export default function App() {
       <ServiceModal
         isOpen={isModalOpen}
         onClose={() => {
-          setIsModalOpen(false);
+          showToast(editingRecord ? `Updated ${record.serviceNumber}` : `Saved ${record.serviceNumber} for ${record.customerName}`);
+    setIsModalOpen(false);
           setEditingRecord(null);
           setPreselectedCustomer(null);
         }}
@@ -285,6 +294,7 @@ export default function App() {
           setActiveTab('map');
         }}
       />
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }

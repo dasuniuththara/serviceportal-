@@ -18,6 +18,15 @@ export const ServiceRegistryView = ({
   const [modelFilter, setModelFilter] = useState('ALL');
   const [districtFilter, setDistrictFilter] = useState('ALL');
 
+  const counts = useMemo(() => {
+    const c = { ALL: serviceRecords.length, OVERDUE: 0, DUE_SOON: 0, PARTS: 0, HEALTHY: 0 };
+    for (const r of serviceRecords) {
+      const u = getServiceUrgency(r);
+      if (c[u.code] !== undefined) c[u.code]++;
+    }
+    return c;
+  }, [serviceRecords]);
+
   const filtered = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     return serviceRecords.filter((r) => {
@@ -96,6 +105,29 @@ export const ServiceRegistryView = ({
             </button>
           )}
         </div>
+      </div>
+
+      {/* Quick Urgency Pill Tabs */}
+      <div className="flex flex-wrap gap-2">
+        {[
+          { id: 'ALL', label: 'All Logs', color: 'border-slate-700 text-slate-200' },
+          { id: 'OVERDUE', label: 'Overdue', color: 'border-rose-500/40 text-rose-300' },
+          { id: 'DUE_SOON', label: 'Due Soon (14d)', color: 'border-amber-500/40 text-amber-300' },
+          { id: 'PARTS', label: 'Parts Pending', color: 'border-purple-500/40 text-purple-300' },
+          { id: 'HEALTHY', label: 'Healthy', color: 'border-emerald-500/40 text-emerald-300' }
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setStatusFilter(tab.id)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer ${
+              statusFilter === tab.id
+                ? 'bg-purple-600/25 border-purple-400 text-white shadow-sm'
+                : 'bg-[#0b0f1d]/80 ' + tab.color + ' hover:bg-slate-900'
+            }`}>
+            <span>{tab.label}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-slate-900/90 text-[10px] font-bold">{counts[tab.id]}</span>
+          </button>
+        ))}
       </div>
 
       {/* Filters */}

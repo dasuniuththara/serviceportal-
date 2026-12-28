@@ -234,7 +234,7 @@ export const SriLankaMapView = ({
       <div className="p-3.5 rounded-2xl border border-purple-500/25 bg-[#0b0f1d]/90 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold text-white flex items-center gap-1.5 mr-1">
-            <MapPin className="w-4 h-4 text-cyan-400" /> Sri Lanka Geo-Command
+            <MapPin className="w-4 h-4 text-cyan-400" /> Sri Lanka Geo-Command ({visibleCustomers.length})
           </span>
 
           <select
@@ -295,6 +295,17 @@ export const SriLankaMapView = ({
             className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" /> AI Route
+          </button>
+
+          <button
+            onClick={() => {
+              setDistrictFilter('ALL');
+              setUrgencyFilter('ALL');
+              mapInstance.current?.setView([7.8731, 80.7718], 8, { animate: true });
+            }}
+            className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-purple-500/40 text-xs font-semibold text-slate-300 cursor-pointer"
+          >
+            Reset SL
           </button>
 
           <button
