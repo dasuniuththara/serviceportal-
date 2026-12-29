@@ -38,7 +38,7 @@ const HASH_ADMIN = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c7
 const HASH_STAFF = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
 export const DEFAULT_USERS = [
-  { id: 'usr-dev', empNo: '0237', username: 'developer', displayName: 'Dasuni Uththara (Super Admin / Lead Dev)', role: 'ADMIN', region: 'All Sri Lanka (25 Districts)', pinHash: HASH_DEV },
+  { id: 'usr-dev', empNo: '0237', username: 'developer', displayName: 'DU Works (Super Admin / Lead Dev)', role: 'ADMIN', region: 'All Sri Lanka (25 Districts)', pinHash: HASH_DEV },
   { id: 'usr-admin', empNo: '-', username: 'admin', displayName: 'Mediccon Depot Admin', role: 'ADMIN', region: 'All Sri Lanka (25 Districts)', pinHash: HASH_ADMIN },
   { id: 'usr-4', empNo: '0193', username: 'ayomal', displayName: 'Ayomal Bandara (Service Manager)', role: 'ADMIN', region: 'Comprehensive Service Management', pinHash: HASH_STAFF },
   { id: 'usr-7', empNo: '0191', username: 'hasitha', displayName: 'Hasitha Lashan (Head Of Govt Sector)', role: 'ADMIN', region: 'Government Sector', pinHash: HASH_STAFF },

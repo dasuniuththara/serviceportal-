@@ -113,7 +113,7 @@ export const Sidebar = ({
             Sign Out
           </button>
           <div className="mt-3 pt-2 border-t border-slate-800/70 text-[10px] text-slate-500 text-center leading-tight">
-            © 2026 DU Works (Dasuni Uththara)<br />All Rights Reserved
+            © 2026 DU Works<br />All Rights Reserved
           </div>
         </div>
       </aside>
