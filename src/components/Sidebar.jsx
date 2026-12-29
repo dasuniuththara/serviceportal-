@@ -112,6 +112,9 @@ export const Sidebar = ({
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
           </button>
+          <div className="mt-3 pt-2 border-t border-slate-800/70 text-[10px] text-slate-500 text-center leading-tight">
+            © 2026 DU Works (Dasuni Uththara)<br />All Rights Reserved
+          </div>
         </div>
       </aside>
     </>

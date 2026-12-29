@@ -254,6 +254,10 @@ export default function App() {
             />
           )}
         </main>
+        <footer className="px-6 py-3 border-t border-slate-800/60 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 no-print">
+          <span>© 2026 DU Works — Parana Vithanage Dasuni Uththara. All Rights Reserved.</span>
+          <span>Proprietary Enterprise Software</span>
+        </footer>
       </div>
 
       <MobileBottomNav

@@ -117,7 +117,7 @@ export const LoginScreen = ({ onLogin, isLockScreen = false, lockedUser = null }
             <Activity className="w-3.5 h-3.5 text-emerald-400" />
             SHA-256 Auth & Audit Trail
           </span>
-          <span>RBAC Enforced</span>
+          <span>© 2026 DU Works • All Rights Reserved</span>
         </div>
       </motion.div>
     </div>
