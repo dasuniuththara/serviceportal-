@@ -63,7 +63,7 @@ export const ServiceModal = ({
         c.code.toLowerCase().includes(q)
       );
     })
-    .slice(0, 40);
+;
 
   const selectedCustomer = customers.find((c) => String(c.id) === String(selectedCustomerId));
 
