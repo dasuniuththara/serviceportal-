@@ -268,6 +268,7 @@ export default function App() {
       />
 
       <ServiceModal
+        key={editingRecord?.id || preselectedCustomer?.id || (isModalOpen ? 'new' : 'closed')}
         isOpen={isModalOpen}
         onClose={() => {
           showToast(editingRecord ? `Updated ${record.serviceNumber}` : `Saved ${record.serviceNumber} for ${record.customerName}`);

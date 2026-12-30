@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { X, Printer, CheckSquare, Square, Calendar, Wrench, Building2 } from 'lucide-react';
 import { ANALYZER_MODELS, ENGINEERS, SERVICE_TYPES, getModelInfo } from '../lib/analyzerCatalog';
 import { addDaysISO, generateNextServiceNumber } from '../lib/serviceStore';
@@ -50,6 +50,45 @@ export const ServiceModal = ({
     const info = getModelInfo(editingRecord?.modelType || ANALYZER_MODELS[0].name);
     return (info?.checklist || []).map((label) => ({ label, done: false }));
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const defaultCust = editingRecord
+      ? customers.find((c) => String(c.id) === String(editingRecord.customerId))
+      : preselectedCustomer || customers[0];
+    setCustomerSearch('');
+    setSelectedCustomerId(editingRecord?.customerId ?? preselectedCustomer?.id ?? defaultCust?.id ?? '');
+    setServiceNumber(editingRecord?.serviceNumber || generateNextServiceNumber(existingRecords));
+
+    const recModel = editingRecord?.modelType || ANALYZER_MODELS[0].name;
+    const knownModel = getModelInfo(recModel);
+    if (editingRecord && !knownModel) {
+      setModelType('__CUSTOM__');
+      setCustomModel(recModel);
+    } else {
+      setModelType(knownModel ? knownModel.name : recModel);
+      setCustomModel('');
+    }
+
+    setSerialNumber(editingRecord?.serialNumber || '');
+    setServiceType(editingRecord?.serviceType || SERVICE_TYPES[0]);
+    const sDate = editingRecord?.serviceDate || todayISO;
+    const intDays = editingRecord?.intervalDays || knownModel?.defaultIntervalDays || 90;
+    setServiceDate(sDate);
+    setIntervalDays(intDays);
+    setNextServiceDate(editingRecord?.nextServiceDate || addDaysISO(sDate, intDays));
+    setEngineerName(editingRecord?.engineerName || ENGINEERS[0].name);
+    setStatus(editingRecord?.status || 'Completed');
+    setPartsReplaced(editingRecord?.partsReplaced || '');
+    setNotes(editingRecord?.notes || '');
+    setCustomerSignOff(editingRecord?.customerSignOff ?? false);
+    if (editingRecord?.checklistCompleted) {
+      setChecklist(editingRecord.checklistCompleted);
+    } else {
+      const info = knownModel || ANALYZER_MODELS[0];
+      setChecklist((info?.checklist || []).map((label) => ({ label, done: false })));
+    }
+  }, [isOpen, editingRecord, preselectedCustomer]);
 
   if (!isOpen) return null;
 
